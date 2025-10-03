@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 // --- Utilities
 function socketUrl(path = "/ws/chat/") {
   const proto = window.location.protocol === "https:" ? "wss" : "ws";
-  return `${proto}://${window.location.host}${path}`;
+  return `${proto}://localhost:8000${path}`;
 }
 
 function uuid() {

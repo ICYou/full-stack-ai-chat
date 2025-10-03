@@ -82,17 +82,17 @@ CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}
 
 TIME_ZONE = 'Europe/Amsterdam'
 
-DATABASES = {
-    'default': {
-        "ENGINE": config('DATABASE_ENGINE', default='django.db.backends.postgresql'),
-        'NAME': config('DATABASE_NAME', default='django_db'),
-        'USER': config('DATABASE_USER'),
-        'PASSWORD': config('DATABASE_PASSWORD'),
-        'HOST': config('DATABASE_HOST'),
-        'PORT': config('DATABASE_PORT', default='5432'),
-        'TIME_ZONE': TIME_ZONE,
-    }
-}
+# DATABASES = {
+#     'default': {
+#         "ENGINE": config('DATABASE_ENGINE', default='django.db.backends.postgresql'),
+#         'NAME': config('DATABASE_NAME', default='django_db'),
+#         'USER': config('DATABASE_USER'),
+#         'PASSWORD': config('DATABASE_PASSWORD'),
+#         'HOST': config('DATABASE_HOST'),
+#         'PORT': config('DATABASE_PORT', default='5432'),
+#         'TIME_ZONE': TIME_ZONE,
+#     }
+# }
 
 
 # Password validation
