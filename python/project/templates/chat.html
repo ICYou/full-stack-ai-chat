@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>GPT-2 WebSocket Chat</title>
+  <style>
+    body { font: 16px/1.4 system-ui, sans-serif; max-width: 800px; margin: 2rem auto; }
+    #log { white-space: pre-wrap; border: 1px solid #ddd; padding: 1rem; min-height: 240px; border-radius: 8px; }
+    .msg-user { color: #333; }
+    .msg-assistant { color: #0a58ca; }
+  </style>
+</head>
+<body>
+  <h1>GPT-2 WebSocket Chat</h1>
+  <div id="log"></div>
+  <form id="form">
+    <input id="input" placeholder="Say something…" style="width: 70%;" autocomplete="off" />
+    <button>Send</button>
+  </form>
+
+<script>
+let ws;
+function ensureSocket() {
+  if (ws && ws.readyState === WebSocket.OPEN) return ws;
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/chat/");
+  ws.onopen = () => console.log("ws open");
+  ws.onmessage = (ev) => {
+    const data = JSON.parse(ev.data);
+    console.log("received data", data)
+    if (data.type === "assistant_start") {
+      appendAssistant("Assistent is processing your message");
+    } else if (data.type === "assistant_chunk") {
+      appendAssistantChunk(data.delta);
+    } else if (data.type === "assistant_end") {
+      appendAssistantChunk("\n");
+    } else if (data.type === "hello") {
+      // no-op
+    } else if (data.type === "error") {
+      appendSystem("Error: " + data.message);
+    }
+  };
+  ws.onclose = () => console.log("ws closed");
+  return ws;
+}
+
+const log = document.getElementById("log");
+function append(text, cls) {
+  const el = document.createElement("div");
+  el.className = cls;
+  el.textContent = text;
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+}
+function appendUser(text) { append("You: " + text, "msg-user"); }
+
+// For streaming, keep last assistant line “live”
+let assistantBuffer = "";
+let assistantEl = null;
+function appendAssistant(initial) {
+  assistantBuffer = initial || "";
+  assistantEl = document.createElement("div");
+  assistantEl.className = "msg-assistant";
+  assistantEl.textContent = "Assistant: " + assistantBuffer;
+  log.appendChild(assistantEl);
+  console.log("appending", assistantEl);
+}
+function appendAssistantChunk(delta) {
+  assistantBuffer += delta;
+  if (!assistantEl) appendAssistant("");
+  assistantEl.textContent = "Assistant: " + assistantBuffer;
+  log.scrollTop = log.scrollHeight;
+}
+function appendSystem(text) { append(text, "msg-system"); }
+
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const iv = document.getElementById("input");
+  const text = iv.value.trim();
+  if (!text) return;
+  ensureSocket().send(JSON.stringify({type: "user_message", text}));
+  appendUser(text);
+  iv.value = "";
+  appendAssistant(""); // prepare a new streaming line
+});
+</script>
+</body>
+</html>
