@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "full-stack-ai-chat"
+version = "0.1.0"
+description = ""
+authors = ["Jozef Siu"]
+readme = "README.md"
+
+packages = [
+    { include = "project", from = "python" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.13"
+django = "~=5.1.11"
+djangorestframework = "~=3.16.0"
+drf-spectacular = "~=0.28.0"
+daphne = "~=4.2.0"
+psycopg2 = "~=2.9.7"
+pydantic = "~=2.11.7"
+redis = "~=6.2.0"
+python-decouple = "^3.8"
+#transformers = "^4.57.0"
+channels = "^4.1"
+channels-redis = "^4.2"
+torch = "^2.4"
+accelerate = "^0.34"
+#transformers = "^4.56.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
