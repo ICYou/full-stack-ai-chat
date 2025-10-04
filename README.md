@@ -32,9 +32,24 @@ The application is containerized using Docker, making it easy to deploy and run 
 - Webscoket connection using Django Channels
 - Daphne ASGI server for handling asynchronous requests and websockets
 - Huggingface transformers for AI model integration
+- Configurable AI models through ENV settings, docker-compose uses `Qwen/Qwen3-0.6B`
 
 ## Frontend
-- React
+- React SPA (Single Page Application)
 - Vite for fast development and build process
 - Tailwind CSS for styling
-- Shadcn UI components for building modern and responsive customized UI components
+- Shadcn UI components for building modern and responsive tailored UI components
+
+## Docker
+- Docker for containerization
+- Docker Compose for managing multi-container applications (backend, frontend, database)
+- Python daphne server as Django backend server
+- Nginx as a static file server for the frontend
+- PostgreSQL as the database
+
+# Limitations
+The current implementation of AnaerobicAI has some limitations:
+- Small model sizes (e.g., 0.6B parameters) may not provide the best quality responses.
+- Response times can be slow, especially for larger models or on systems with limited resources.
+- The application is designed as POC and is not optimized for production use. It is missing critical features such as user authentication or advanced error handling. Above all it's not tuned for optimal performance or security.
+- The system loads the model on startup, which may require significant resources depending on the model size.

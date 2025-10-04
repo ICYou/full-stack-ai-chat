@@ -1,11 +1,8 @@
 import torch
+from decouple import config
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-# Pick ONE:
-# MODEL_ID = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
-# MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
-# MODEL_ID = "meta-llama/Llama-3.2-1B-Instruct"
-MODEL_ID = "Qwen/Qwen3-0.6B"
+MODEL_ID = config("HUGGINGFACE_MODEL_ID", default="gpt2")
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 

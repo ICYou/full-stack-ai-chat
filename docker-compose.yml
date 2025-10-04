@@ -18,6 +18,7 @@ services:
       - DATABASE_PASSWORD=postgres
       - DATABASE_HOST=db
       - DEBUG=True
+      - HUGGINGFACE_MODEL_ID=Qwen/Qwen3-0.6B
     restart: always
 
   frontend:
