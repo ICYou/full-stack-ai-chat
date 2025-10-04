@@ -26,11 +26,13 @@ SECRET_KEY = 'django-insecure-11p8j3_pjaw!#btafo$!n+i28q4z*_4q_uhsis+z2tevyu#)in
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-
-ALLOWED_HOSTS: list[str] = ['*']
+ALLOWED_HOSTS = ["*", "localhost", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
 
 # Application definition
-
 INSTALLED_APPS = [
     'daphne',
     'django.contrib.admin',
@@ -54,10 +56,17 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'project.urls'
 
+TEMPLATE_DIRS = [
+    BASE_DIR / "templates", BASE_DIR / "project" / "templates",
+]
+
+if REACT_TEMPLATES_DIR := config('REACT_TEMPLATES_DIR', default=None):
+    TEMPLATE_DIRS.append(REACT_TEMPLATES_DIR)
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        "DIRS": [BASE_DIR / "templates", BASE_DIR / "project" / "templates"],
+        "DIRS": TEMPLATE_DIRS,
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -82,17 +91,17 @@ CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}
 
 TIME_ZONE = 'Europe/Amsterdam'
 
-# DATABASES = {
-#     'default': {
-#         "ENGINE": config('DATABASE_ENGINE', default='django.db.backends.postgresql'),
-#         'NAME': config('DATABASE_NAME', default='django_db'),
-#         'USER': config('DATABASE_USER'),
-#         'PASSWORD': config('DATABASE_PASSWORD'),
-#         'HOST': config('DATABASE_HOST'),
-#         'PORT': config('DATABASE_PORT', default='5432'),
-#         'TIME_ZONE': TIME_ZONE,
-#     }
-# }
+DATABASES = {
+    'default': {
+        "ENGINE": config('DATABASE_ENGINE', default='django.db.backends.postgresql'),
+        'NAME': config('DATABASE_NAME', default='django_db'),
+        'USER': config('DATABASE_USER') ,
+        'PASSWORD': config('DATABASE_PASSWORD'),
+        'HOST': config('DATABASE_HOST'),
+        'PORT': config('DATABASE_PORT', default='5432'),
+        'TIME_ZONE': TIME_ZONE,
+    }
+}
 
 
 # Password validation

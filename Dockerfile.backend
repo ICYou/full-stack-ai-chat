@@ -12,18 +12,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # System deps (keep compilers since we’re single-stage)
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential \
-      git \
       libpq-dev \
       postgresql-client \
       ca-certificates \
-      curl \
     && rm -rf /var/lib/apt/lists/*
 
 # (Optional) Node.js for building the frontend in the same image
 # Remove this block if you build frontend elsewhere and COPY the dist instead.
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
- && apt-get update && apt-get install -y --no-install-recommends nodejs \
- && rm -rf /var/lib/apt/lists/*
+RUN #curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+# && apt-get update && apt-get install -y --no-install-recommends nodejs \
+# && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -45,11 +43,11 @@ RUN poetry config virtualenvs.create false \
 
 
 # Frontend (optional). If frontend/package.json exists, build and place under /app/react
-COPY frontend ./frontend
-RUN if [ -f frontend/package.json ]; then \
-      cd frontend && npm ci && npm run build && \
-      mkdir -p /app/react && cp -r dist /app/react; \
-    fi
+#COPY frontend ./frontend
+#RUN if [ -f frontend/package.json ]; then \
+#      cd frontend && npm ci && npm run build && \
+#      mkdir -p /app/react && cp -r dist /app/react; \
+#    fi
 
 # Non-root user
 RUN useradd -m -u 1000 appuser \
@@ -58,4 +56,8 @@ RUN useradd -m -u 1000 appuser \
 USER appuser
 
 EXPOSE 8000
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+#daphne -b 0.0.0.0 -p 8000 project.asgi:application
+#CMD ["python", "manage.py", "runserver"]
+#CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD sh -c 'python manage.py migrate && python manage.py runserver 0.0.0.0:8000'
+#CMD ["daphne", "-b", "0.0.0.0", "-p", "8000", "project.asgi:application"]
