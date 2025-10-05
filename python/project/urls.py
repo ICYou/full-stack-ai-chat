@@ -19,11 +19,26 @@ from django.urls import path, re_path
 from django.views.generic import TemplateView
 
 from .views import index_view
+from chat.views import ChatView, ChatListView
 
+from drf_spectacular.views import SpectacularSwaggerView, SpectacularAPIView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("api/chats/", ChatListView.as_view(), name="chat-list"),
+    path("api/chats/<int:chat_id>/", ChatView.as_view(), name="chat"),
+    # Add drf spectacular URLs
+
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path(
+        "api/swagger/",
+        SpectacularSwaggerView.as_view(url_name="schema"),
+        name="swagger-ui",
+    ),
+
     path("", index_view, name="index"),
-    # re_path(r"^.*/$", TemplateView.as_view(template_name="index.html")),
+    # path('schema/', SpectacularSwaggerView.as_view(), name='schema-ui')
+
+
 ]
 
