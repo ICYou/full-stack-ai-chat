@@ -31,6 +31,10 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
+CORS_ALLOWED_ORIGINS = [
+    "https://*"
+]
+
 
 # Application definition
 INSTALLED_APPS = [
@@ -161,11 +165,3 @@ SPECTACULAR_SETTINGS = {
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
-
-CORS_ORIGIN_ALLOW_ALL = True
-#
-# strict-origin-when-cross-origin
-
-CORS_ALLOWED_ORIGINS = [
-    "https://*"
-]

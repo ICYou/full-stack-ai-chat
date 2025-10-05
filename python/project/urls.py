@@ -27,7 +27,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/chats/", ChatListView.as_view(), name="chat-list"),
     path("api/chats/<int:chat_id>/", ChatView.as_view(), name="chat"),
-    # Add drf spectacular URLs
 
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
@@ -36,9 +35,6 @@ urlpatterns = [
         name="swagger-ui",
     ),
 
-    path("", index_view, name="index"),
-    # path('schema/', SpectacularSwaggerView.as_view(), name='schema-ui')
-
-
+    path("", index_view, name="index"), # Default root route
 ]
 

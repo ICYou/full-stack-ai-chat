@@ -26,7 +26,7 @@ export function ChatPanel({
       <div className="flex flex-1 flex-col min-h-0">
         <CardHeader className="border-b">
           <div className="flex items-center justify-between">
-            <CardTitle>GPT WebSocket Chat</CardTitle>
+            <CardTitle>AnaerobicAI Chat</CardTitle>
             <div
               className={cn(
                 "text-xs",
