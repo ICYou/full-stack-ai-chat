@@ -31,21 +31,18 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
-CORS_ALLOWED_ORIGINS = [
-    "https://*"
-]
-
+CORS_ALLOW_ALL_ORIGINS=True
 
 # Application definition
 INSTALLED_APPS = [
     'daphne',
+    'corsheaders',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "corsheaders",
     'drf_spectacular',
     "chat"
 ]
